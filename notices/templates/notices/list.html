@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Notice Board</h2>
+
+<a href="/notices/add/" class="btn btn-primary mb-3">
+    Add Notice
+</a>
+
+<div class="card p-3">
+
+    {% for notice in notices %}
+
+        <div class="border-bottom mb-3 pb-2">
+
+            <h4>{{ notice.title }}</h4>
+
+            <p>{{ notice.description }}</p>
+
+            <small class="text-muted">
+                {{ notice.date }}
+            </small>
+
+            <br><br>
+
+            <a href="/notices/edit/{{ notice.id }}/"
+               class="btn btn-warning btn-sm">
+
+                Edit
+
+            </a>
+
+            <a href="/notices/delete/{{ notice.id }}/"
+               class="btn btn-danger btn-sm">
+
+                Delete
+
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No notices available</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

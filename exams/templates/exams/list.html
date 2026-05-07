@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Exams</h2>
+
+<a href="/exams/add/" class="btn btn-primary mb-3">
+  Add Exam Result
+</a>
+
+<table class="table table-bordered">
+
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Subject</th>
+      <th>Marks</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    {% for e in exams %}
+
+    <tr>
+      <td>{{ e.student }}</td>
+      <td>{{ e.subject }}</td>
+      <td>{{ e.marks }}</td>
+      <td>{{ e.exam_date }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="4">No exam records</td>
+    </tr>
+
+    {% endfor %}
+
+  </tbody>
+
+</table>
+
+{% endblock %}

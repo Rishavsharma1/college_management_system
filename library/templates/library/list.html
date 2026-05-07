@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Library Management
+
+</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <a href="/library/add/"
+       class="btn btn-primary">
+
+        Add Book
+
+    </a>
+
+    <form method="GET"
+          class="d-flex">
+
+        <input type="text"
+               name="q"
+               class="form-control me-2"
+               placeholder="Search Book">
+
+        <button type="submit"
+                class="btn btn-dark">
+
+            Search
+
+        </button>
+
+    </form>
+
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Title</th>
+
+            <th>Author</th>
+
+            <th>ISBN</th>
+
+            <th>Quantity</th>
+
+            <th>Available</th>
+
+            <th>Added Date</th>
+
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for book in books %}
+
+        <tr>
+
+            <td>{{ book.title }}</td>
+
+            <td>{{ book.author }}</td>
+
+            <td>{{ book.isbn }}</td>
+
+            <td>{{ book.quantity }}</td>
+
+            <td>{{ book.available }}</td>
+
+            <td>{{ book.added_date }}</td>
+
+            <td>
+
+                <a href="/library/edit/{{ book.id }}/"
+                   class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a href="/library/delete/{{ book.id }}/"
+                   class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="7"
+                class="text-center">
+
+                No books found
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

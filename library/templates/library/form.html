@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+
+    Add Book
+
+</h2>
+
+<div class="card shadow p-4">
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit"
+                class="btn btn-success">
+
+            Save
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

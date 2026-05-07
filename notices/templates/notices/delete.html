@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Delete Notice</h2>
+
+<p>
+    Are you sure you want to delete:
+</p>
+
+<h4>
+    {{ notice.title }}
+</h4>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            class="btn btn-danger">
+
+        Delete
+
+    </button>
+
+    <a href="/notices/"
+       class="btn btn-secondary">
+
+        Cancel
+
+    </a>
+
+</form>
+
+{% endblock %}

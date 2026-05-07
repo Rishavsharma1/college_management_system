@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Fees</h2>
+
+<a href="/fees/add/" class="btn btn-primary mb-3">
+    Add Fee
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Student</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for fee in fees %}
+
+        <tr>
+
+            <td>{{ fee.student }}</td>
+
+            <td>{{ fee.amount }}</td>
+
+            <td>
+
+                {% if fee.status %}
+
+                    <span class="badge bg-success">
+                        Paid
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-danger">
+                        Pending
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>{{ fee.date }}</td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+                No fee records
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

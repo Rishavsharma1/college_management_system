@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Attendance</h2>
+
+<a href="/attendance/mark/" class="btn btn-primary mb-3">
+  Mark Attendance
+</a>
+
+<table class="table table-bordered">
+
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Date</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+
+    {% for a in attendance %}
+
+    <tr>
+
+      <td>
+        {{ a.student.user.username }}
+      </td>
+
+      <td>
+        {{ a.date }}
+      </td>
+
+      <td>
+
+        {% if a.status %}
+          Present
+        {% else %}
+          Absent
+        {% endif %}
+
+      </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+      <td colspan="3">
+        No attendance records
+      </td>
+    </tr>
+
+    {% endfor %}
+
+  </tbody>
+
+</table>
+
+{% endblock %}
